@@ -1,0 +1,112 @@
+[
+  {
+    "ContainingType": "WebTemplate.Controllers.HamburgerController",
+    "Method": "DodajHamburger",
+    "RelativePath": "Hamburger/DodajHamburger",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebTemplate.Controllers.ProdavnicaController",
+    "Method": "DodajBurgerUProdavnicu",
+    "RelativePath": "Prodavnica/DodajBurgerUProdavnicu/{IDProdavnica}/{IDBurger}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "IDProdavnica",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "IDBurger",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebTemplate.Controllers.ProdavnicaController",
+    "Method": "DodajProdavnicu",
+    "RelativePath": "Prodavnica/DodajProdavnicu/{KapacitetBurgera}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "KapacitetBurgera",
+        "Type": "System.UInt32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebTemplate.Controllers.ProdavnicaController",
+    "Method": "KupiBurger",
+    "RelativePath": "Prodavnica/KupiBurger/{IDBurger}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "IDBurger",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "IDProdavnica",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebTemplate.Controllers.SastojakController",
+    "Method": "DodajSastojak",
+    "RelativePath": "Sastojak/DodajSastojak",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sastojak",
+        "Type": "WebTemplate.Models.Sastojak",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebTemplate.Controllers.VHamburgerSastojakController",
+    "Method": "DodajSastojkeBurgeru",
+    "RelativePath": "VHamburgerSastojak/DodajSastojkeBurgeru/{IDBurger}/{IDSastojak}/{Kolicina}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "IDBurger",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "IDSastojak",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "Kolicina",
+        "Type": "System.UInt32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,284 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "WebTemplate",
+    "version": "1.0"
+  },
+  "paths": {
+    "/Hamburger/DodajHamburger": {
+      "post": {
+        "tags": [
+          "Hamburger"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/Prodavnica/DodajProdavnicu/{KapacitetBurgera}": {
+      "post": {
+        "tags": [
+          "Prodavnica"
+        ],
+        "parameters": [
+          {
+            "name": "KapacitetBurgera",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/Prodavnica/DodajBurgerUProdavnicu/{IDProdavnica}/{IDBurger}": {
+      "post": {
+        "tags": [
+          "Prodavnica"
+        ],
+        "parameters": [
+          {
+            "name": "IDProdavnica",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IDBurger",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/Prodavnica/KupiBurger/{IDBurger}": {
+      "put": {
+        "tags": [
+          "Prodavnica"
+        ],
+        "parameters": [
+          {
+            "name": "IDBurger",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IDProdavnica",
+            "in": "query",
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/Sastojak/DodajSastojak": {
+      "post": {
+        "tags": [
+          "Sastojak"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sastojak"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sastojak"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sastojak"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/VHamburgerSastojak/DodajSastojkeBurgeru/{IDBurger}/{IDSastojak}/{Kolicina}": {
+      "post": {
+        "tags": [
+          "VHamburgerSastojak"
+        ],
+        "parameters": [
+          {
+            "name": "IDBurger",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IDSastojak",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Kolicina",
+            "in": "path",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Hamburger": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "naziv": {
+            "type": "string",
+            "nullable": true
+          },
+          "debljinaBurgera": {
+            "type": "number",
+            "format": "float"
+          },
+          "kupljen": {
+            "type": "boolean"
+          },
+          "izProdavnice": {
+            "$ref": "#/components/schemas/Prodavnica"
+          },
+          "vezaSaSastojkom": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VHamburgerSastojak"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Prodavnica": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kapacitet": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hamburgeri": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Hamburger"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Sastojak": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nazivSastojka": {
+            "type": "string",
+            "nullable": true
+          },
+          "debljinaSastojka": {
+            "type": "number",
+            "format": "float"
+          },
+          "vezaSaHamburgerom": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VHamburgerSastojak"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "VHamburgerSastojak": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hamburgera": {
+            "$ref": "#/components/schemas/Hamburger"
+          },
+          "sastojke": {
+            "$ref": "#/components/schemas/Sastojak"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
